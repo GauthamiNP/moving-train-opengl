@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving Train</title>
+<meta name="description" content="A steam train arrives at a mountain railway station. A computer graphics project in C++ and OpenGL, ported to WebGL.">
+<meta property="og:title" content="Moving Train">
+<meta property="og:description" content="A steam train arrives at a mountain railway station. Drive the signal, and switch between day and night.">
+<meta property="og:image" content="https://gauthaminp.github.io/moving-train-opengl/day.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚂</text></svg>">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 24px 16px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    background: #14202b; color: #e8edf1; font: 16px/1.5 system-ui, sans-serif;
+  }
+  h1 { margin: 0; font-size: 1.6rem; }
+  canvas { display: block; width: min(100%, 1100px, calc((100vh - 230px) * 2)); min-width: min(100%, 480px); aspect-ratio: 2; border-radius: 8px; }
+  .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  button {
+    font: inherit; color: inherit; background: #243543; border: 2px solid #3b5163;
+    border-radius: 8px; padding: 9px 14px; min-height: 44px; cursor: pointer;
+  }
+  button:hover { background: #2e4455; }
+  button[aria-pressed="true"] { border-color: #ffd133; }
+  button:disabled { opacity: .5; cursor: default; }
+  :focus-visible { outline: 3px solid #6cc6ff; outline-offset: 2px; }
+  kbd { font: 600 .8em ui-monospace, monospace; background: #14202b; border-radius: 4px; padding: 2px 6px; margin-left: 6px; }
+  p { margin: 0; text-align: center; color: #b4c1cc; }
+  a { color: #8fd3ff; }
+  @media (hover: none) { kbd { display: none; } }
+</style>
+</head>
+<body>
+<h1>Moving Train</h1>
+<canvas id="scene" role="img" aria-label="A steam train at a railway station in front of snowy mountains"></canvas>
+<div class="controls">
+  <button data-key="t">Train arrives<kbd>T</kbd></button>
+  <button data-key="r">Red signal<kbd>R</kbd></button>
+  <button data-key="g">Green signal<kbd>G</kbd></button>
+  <button data-key="d">Day<kbd>D</kbd></button>
+  <button data-key="n">Night<kbd>N</kbd></button>
+</div>
+<p id="note">This is a WebGL port of a C++ and OpenGL project. <a href="https://github.com/GauthamiNP/moving-train-opengl">See the source on GitHub</a></p>
+<script src="train.js"></script>
+</body>
+</html>
